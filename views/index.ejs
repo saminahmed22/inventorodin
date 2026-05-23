@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/CSS/styles.css" />
+    <script src="/JS/index.js" defer></script>
+    <title>Inventory</title>
+  </head>
+  <body>
+    <header>
+      <h1 class="headerTitle">Inventory</h1>
+      <%- include('./partials/search/searchBar') %>
+      <nav>
+        <div class="navButtons">
+          <button class="productsBtn">Products</button>
+          <button class="supplierBtn">Suppliers</button>
+        </div>
+      </nav>
+    </header>
+    <%- include('./partials/content/content') %>
+  </body>
+</html>

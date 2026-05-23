@@ -1,0 +1,8 @@
+<div class="searchResult">
+  <h2>Search results:</h2>
+  <% if (allData.productsData.length > 0) { %>
+  <div class="contentList"><%- include('../product/productList') %></div>
+  <% } else{%>
+  <p class="noMatchText">No match</p>
+  <% } %>
+</div>

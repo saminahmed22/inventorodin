@@ -1,0 +1,24 @@
+<div class="productCard" data-product-id="<%= product.product_id %>">
+  <img src="<%=product.image_link%>" alt="" />
+  <div class="productCardInfoContainer">
+    <div class="productCardInfo">
+      <p>Title</p>
+      <p><%= product.product_name %></p>
+    </div>
+
+    <div class="productCardInfo">
+      <p>Price</p>
+      <p><%= product.price %></p>
+    </div>
+
+    <div class="productCardInfo">
+      <p>Stock</p>
+      <p><%= product.quantity %></p>
+    </div>
+
+    <div class="productCardInfo">
+      <p>Category</p>
+      <p><%= product.category_name %></p>
+    </div>
+  </div>
+</div>

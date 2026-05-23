@@ -1,0 +1,253 @@
+@font-face {
+  font-family: quickSand;
+  src: url(../fonts/Quicksand-VariableFont_wght.ttf);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+
+  font-family: quickSand;
+}
+
+body {
+  background-color: rgb(252, 228, 209);
+}
+
+/* Global button stlyes */
+button {
+  font-size: 1rem;
+  cursor: pointer;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+button img {
+  height: 30px;
+}
+
+/* Header stlyes */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+/* searchbar styles */
+.searchbarForm {
+  display: flex;
+}
+
+.searchBar {
+  height: 50px;
+  width: 350px;
+
+  background-color: transparent;
+
+  border: 1px solid black;
+  border-right: none;
+
+  border-top-left-radius: 30px;
+  border-bottom-left-radius: 30px;
+
+  padding-left: 10px;
+}
+
+.searchBarBtn {
+  height: 52px;
+  width: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid black;
+  border-left: none;
+
+  border-top-right-radius: 30px;
+  border-bottom-right-radius: 30px;
+
+  background-color: transparent;
+}
+
+/* Nav styles */
+
+.navButtons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Nav button stlyes */
+
+.navButtons button {
+  height: 30px;
+  width: 100px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  border: none;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.5);
+
+  background-color: transparent;
+
+  padding: 0 5px;
+
+  transition: background-color 0.3s ease;
+}
+
+.navButtons button:hover {
+  background-color: rgba(255, 68, 0, 0.5);
+}
+
+/* content */
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+.contentPageActions {
+  width: 350px;
+
+  align-self: flex-end;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 30px;
+
+  margin: 10px 0;
+}
+
+.sortContainer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+select {
+  height: 30px;
+  width: 80px;
+}
+
+.createBtn {
+  height: 30px;
+  padding: 0 5px;
+
+  background-color: white;
+
+  border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+/* product card */
+.productCard {
+  height: 300px;
+  width: 300px;
+  border: 1px solid rgb(0, 0, 0);
+
+  display: flex;
+  flex-direction: column;
+
+  margin: 20px;
+
+  cursor: pointer;
+
+  transition: transform 0.5s ease;
+}
+
+.productCard:hover {
+  transform: scale(1.05);
+}
+
+.productCard img {
+  height: 200px;
+}
+
+.productCardInfoContainer {
+  height: fit-content;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.productCardInfo {
+  height: 25px;
+  width: 95%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.productList,
+.categoryList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+/* category card */
+
+.categoryList {
+  height: fit-content;
+  width: 100%;
+}
+
+.categoryCard {
+  height: 150px;
+  width: 150px;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid black;
+  border-radius: 20px;
+
+  margin: 10px;
+
+  background-color: transparent;
+
+  cursor: pointer;
+
+  transition: transform 0.5s ease;
+}
+
+.categoryCard:hover {
+  transform: scale(1.1);
+}
+
+.categoryCard img {
+  height: 100px;
+}
+
+/* Sppliers styles */
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td,
+th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: orange;
+}

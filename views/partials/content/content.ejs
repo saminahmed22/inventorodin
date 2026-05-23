@@ -1,0 +1,35 @@
+<div class="content">
+  <% if (contentType === "productsList") { %> <%-
+  include('../category/categoryList') %> <% } %>
+
+  <aside class="contentPageActions">
+    <% if (contentType === "productsList" || (contentType === "search" &&
+    allData.productsData.length > 0)) { %>
+    <div class="sortContainer">
+      <select name="sortBy" id="sortBy">
+        <option value="price" selected>Price</option>
+        <option value="quantity">Quantity</option>
+      </select>
+    </div>
+    <% } %>
+    <% if (contentType != "search") { %>
+    <button class="createBtn">
+      <img src="/icons/add.svg" alt="" />
+      Add a new
+      <% if (contentType === "productsList") { %>
+      Product
+      <% } else if(contentType === "suppliersList"){%>
+      Supplier
+      <% } %>
+    </button>
+    <% } %>
+  </aside>
+  <%- include('../product/addProductForm')  %>
+  <% if (contentType === "productsList") { %>
+  <div class="contentList"><%- include('../product/productList') %></div>
+  <% } else if(contentType === "suppliersList"){%>
+  <div class="contentList"><%- include('../supplier/supplierList') %></div>
+  <% } else if(contentType === "search"){%>
+  <div class="contentList"><%- include('../search/searchResult') %></div>
+  <% } %>
+</div>

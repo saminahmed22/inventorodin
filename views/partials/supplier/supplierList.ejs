@@ -1,0 +1,16 @@
+<table>
+  <tr>
+    <th>Supplier</th>
+    <th>Phone Number</th>
+    <th>Email</th>
+    <th>Address</th>
+  </tr>
+  <% allSuppliers.forEach(supplier => { %>
+  <tr>
+    <td><%= supplier.supplier_name %></td>
+    <td><%= supplier.phone_number %></td>
+    <td><%= supplier.email  %></td>
+    <td><%= supplier.address %></td>
+  </tr>
+  <% }) %>
+</table>
