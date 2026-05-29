@@ -11,10 +11,24 @@
 }
 
 body {
-  background-color: rgb(252, 228, 209);
+  background-color: #ffe08c52;
+
+  height: 100vh;
+  width: 100vw;
+
+  overflow-x: hidden;
 }
 
-/* Global button stlyes */
+.formRequiredMak,
+.errorMessage {
+  color: crimson;
+}
+
+.errorMessage {
+  max-width: 250px;
+}
+
+/* Global button styles */
 button {
   font-size: 1rem;
   cursor: pointer;
@@ -30,10 +44,13 @@ button img {
 
 /* Header stlyes */
 header {
+  height: 10%;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px;
+
+  padding: 0 40px;
 }
 
 /* searchbar styles */
@@ -82,8 +99,6 @@ header {
   gap: 10px;
 }
 
-/* Nav button stlyes */
-
 .navButtons button {
   height: 30px;
   width: 100px;
@@ -109,32 +124,47 @@ header {
 
 /* content */
 .content {
+  height: 90%;
+  width: 100%;
+  display: flex;
+}
+
+.categoryList {
+  height: 100%;
+  width: 20%;
   display: flex;
   flex-direction: column;
+
+  align-items: center;
+
+  overflow: auto;
+}
+
+.contentList {
+  height: 100%;
+  width: 80%;
+
+  display: flex;
+  flex-direction: column;
+
+  flex-grow: 1;
 }
 
 .contentPageActions {
-  width: 350px;
+  width: 100%;
 
-  align-self: flex-end;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  gap: 30px;
-
-  margin: 10px 0;
-}
-
-.sortContainer {
   display: flex;
   justify-content: flex-end;
   align-items: center;
 }
 
-select {
-  height: 30px;
-  width: 80px;
+.contentContainer {
+  min-width: 100%;
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
 }
 
 .createBtn {
@@ -144,12 +174,15 @@ select {
   background-color: white;
 
   border: 1px solid rgba(0, 0, 0, 0.5);
+
+  margin: 20px;
 }
 
 /* product card */
 .productCard {
-  height: 300px;
+  height: 350px;
   width: 300px;
+
   border: 1px solid rgb(0, 0, 0);
 
   display: flex;
@@ -189,52 +222,121 @@ select {
   align-items: center;
 }
 
-.productList,
-.categoryList {
+.productList {
+  min-height: fit-content;
+  width: 80vw;
+
   display: flex;
   flex-wrap: wrap;
+
   align-items: center;
   justify-content: center;
+
+  padding-bottom: 50px;
+}
+
+.productActions {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+
+  margin: 10px 0;
+}
+
+.productActionButton {
+  width: 100px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.productActionButton img {
+  height: 30px;
 }
 
 /* category card */
 
-.categoryList {
-  height: fit-content;
-  width: 100%;
-}
-
-.categoryCard {
-  height: 150px;
-  width: 150px;
-
-  display: flex;
-  flex-direction: column;
-
-  justify-content: center;
-  align-items: center;
-
-  border: 1px solid black;
-  border-radius: 20px;
+.categoryCardContainer {
+  max-height: 150px;
+  width: 270px;
 
   margin: 10px;
 
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border: 1px solid black;
+
+  background-color: transparent;
+}
+
+.categoryCardTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.categoryBtn {
   background-color: transparent;
 
-  cursor: pointer;
+  border: none;
 
-  transition: transform 0.5s ease;
+  height: 50px;
+
+  padding: 5px;
+
+  text-overflow: ellipsis;
+
+  flex-grow: 1;
 }
 
-.categoryCard:hover {
-  transform: scale(1.1);
+.categoryBtnNew,
+.categoryBtnAll {
+  width: 270px;
+}
+.categoryBtnNew img {
+  height: 40px !important;
 }
 
-.categoryCard img {
+.categoryCardContainer:hover {
+  background-color: rgba(255, 166, 0, 0.211);
+}
+
+.categoryBtn img {
   height: 100px;
 }
 
+/* category action stlyes */
+
+.categoryActions {
+  display: flex;
+}
+
+.categoryActionButton {
+  width: 50px;
+  height: 40px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  margin: 5px;
+}
+
 /* Sppliers styles */
+.supplierList {
+  width: 100%;
+}
+
 table {
   font-family: arial, sans-serif;
   border-collapse: collapse;
@@ -250,4 +352,157 @@ th {
 
 tr:nth-child(even) {
   background-color: orange;
+}
+
+.tableActHeader {
+  text-align: center;
+}
+
+.supplierTableActs {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 10px;
+}
+
+.supplierTableActs button {
+  background-color: transparent;
+  border: none;
+
+  transition: transform 0.3s ease;
+}
+
+.supplierTableActs button:hover {
+  transform: scale(1.1);
+}
+
+/* Modals */
+
+.formDiv {
+  width: 500px;
+  background-color: rgba(255, 166, 0, 0.252);
+
+  margin: auto auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  border-radius: 20px;
+}
+
+.formDiv small {
+  text-decoration: underline rgba(255, 68, 0, 0.416);
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.modalForm {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.formInputContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.formInputContainer input {
+  height: 20px;
+}
+
+.formInputContainer input,
+.formInputContainer textarea,
+.formInputContainer select {
+  width: 250px;
+}
+
+.modalSubmit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: flex-end;
+
+  height: 30px;
+  width: 80px;
+
+  border: 1px solid rgba(0, 0, 0, 0.604);
+  border-radius: 5px;
+}
+
+/* Product Page */
+.productPageDiv {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.imageDiv {
+  width: 50vw;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.productPageDiv .imageDiv img {
+  height: 450px;
+}
+
+.productDetailsContainer {
+  width: 50vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 30px;
+
+  overflow: auto;
+}
+
+.productPageInfo {
+  display: flex;
+
+  gap: 5px;
+}
+
+.productPageTitle {
+  font-size: 3rem;
+}
+
+.productPageDescription {
+  font-size: 1.2rem;
+}
+
+.productPageSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.productPageSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 10px;
+}
+
+.productPageSectionHeader img {
+  height: 30px;
+}
+
+.productPageSectionTitle {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.infoTitle {
+  font-weight: 500;
 }
