@@ -4,6 +4,7 @@
     <th>Phone Number</th>
     <th>Email</th>
     <th>Address</th>
+    <th class="tableActHeader">Actions</th>
   </tr>
   <% allSuppliers.forEach(supplier => { %>
   <tr>
@@ -11,6 +12,22 @@
     <td><%= supplier.phone_number %></td>
     <td><%= supplier.email  %></td>
     <td><%= supplier.address %></td>
+    <td>
+      <div class="supplierTableActs">
+        <button
+          class="supplierEditBtn"
+          data-supplier-id="<%= supplier.supplier_id %>"
+        >
+          <img src="/icons/edit.svg" alt="Edit icon" title="Edit" />
+        </button>
+        <button
+          class="supplierDeleteBtn"
+          data-supplier-id="<%= supplier.supplier_id %>"
+        >
+          <img src="/icons/delete.svg" alt="Edit icon" title="Delete" />
+        </button>
+      </div>
+    </td>
   </tr>
   <% }) %>
 </table>

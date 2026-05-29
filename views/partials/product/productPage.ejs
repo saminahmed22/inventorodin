@@ -1,0 +1,100 @@
+<% const productObj = productData %>
+
+<div class="productPageDiv">
+  <div class="imageDiv">
+    <img src="<%= productObj.image_link %>" alt="" />
+  </div>
+  <div class="productDetailsContainer">
+    <div class="productPageInfo">
+      <p class="productPageTitle"><%= productObj.product_name %></p>
+    </div>
+
+    <div class="productPageInfo">
+      <p class="productPageDescription">
+        <%= productObj.product_description %>
+      </p>
+    </div>
+
+    <div class="productPageSection">
+      <div class="productPageSectionHeader">
+        <img src="/icons/package.svg" alt="" />
+        <p class="productPageSectionTitle">Product's Info</p>
+      </div>
+
+      <div class="productPageInfo">
+        <p class="infoTitle">Product ID:</p>
+        <p><%= productObj.product_id %></p>
+      </div>
+
+      <div class="productPageInfo">
+        <p class="infoTitle">Price:</p>
+        <p><%= productObj.price %></p>
+      </div>
+
+      <div class="productPageInfo">
+        <p class="infoTitle">In stock:</p>
+        <p><%= productObj.quantity %></p>
+      </div>
+
+      <div class="productPageInfo">
+        <p class="infoTitle">Category:</p>
+        <a href="/category/<%=productObj.category_id%>"
+          ><p><%= productObj.category_name %></p></a
+        >
+      </div>
+
+      <div class="productPageInfo">
+        <p class="infoTitle">SKU:</p>
+        <p><%= productObj.sku %></p>
+      </div>
+    </div>
+
+    <div class="productPageSection">
+      <div class="productPageSectionHeader">
+        <img src="/icons/store.svg" alt="" />
+        <p class="productPageSectionTitle">Supplier's Info</p>
+      </div>
+      <div class="productPageInfo">
+        <p class="infoTitle">Name:</p>
+        <p><%= productObj.supplier_name %></p>
+      </div>
+
+      <div class="productPageInfo">
+        <p class="infoTitle">ID:</p>
+        <p><%= productObj.supplier_id %></p>
+      </div>
+
+      <div class="productPageInfo">
+        <p class="infoTitle">Phone number:</p>
+        <p><%= productObj.phone_number %></p>
+      </div>
+
+      <div class="productPageInfo">
+        <p class="infoTitle">Email:</p>
+        <p><%= productObj.email %></p>
+      </div>
+
+      <div class="productPageInfo">
+        <p class="infoTitle">Address:</p>
+        <p><%= productObj.address %></p>
+      </div>
+    </div>
+
+    <div class="productPageSection">
+      <div class="productPageSectionHeader">
+        <img src="/icons/info.svg" alt="" />
+        <p class="productPageSectionTitle">Additional Info</p>
+      </div>
+
+      <div class="productPageInfo">
+        <p class="infoTitle">Imported at:</p>
+        <p><%= productObj.created_at %></p>
+      </div>
+
+      <div class="productPageInfo">
+        <p class="infoTitle">Last modified:</p>
+        <p><%= productObj.last_modified %></p>
+      </div>
+    </div>
+  </div>
+</div>

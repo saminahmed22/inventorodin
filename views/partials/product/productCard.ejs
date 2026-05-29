@@ -21,4 +21,21 @@
       <p><%= product.category_name %></p>
     </div>
   </div>
+  <div class="productActions" id="productActions-<%= product.product_id %>">
+    <button
+      class="productEditBtn productActionButton"
+      data-category-id="<%= product.product_id %>"
+    >
+      <img src="/icons/edit.svg" alt="" />
+      Edit
+    </button>
+
+    <button
+      class="productDeleteBtn productActionButton"
+      data-category-id="<%= product.product_id %>"
+    >
+      <img src="/icons/delete.svg" alt="" />
+      Delete
+    </button>
+  </div>
 </div>

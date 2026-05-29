@@ -32,23 +32,22 @@ VALUES
 
 CREATE TABLE IF NOT EXISTS categories (
   category_id   INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-  category_name        VARCHAR(255),
-  category_image_link  VARCHAR(255)
+  category_name        VARCHAR(255)
 );
 
-INSERT INTO categories (category_name, category_image_link)
+INSERT INTO categories (category_name)
 VALUES
-  ('Uncategorized','https://png.pngtree.com/png-vector/20260508/ourmid/pngtree-brown-leather-loafer-shoe-with-stitching-details-png-image_19248320.webp'),
-  ('Sneakers','https://png.pngtree.com/png-vector/20260508/ourmid/pngtree-brown-leather-loafer-shoe-with-stitching-details-png-image_19248320.webp'),
-  ('Boots','https://png.pngtree.com/png-vector/20260508/ourmid/pngtree-brown-leather-loafer-shoe-with-stitching-details-png-image_19248320.webp'),
-  ('Sandals','https://png.pngtree.com/png-vector/20260508/ourmid/pngtree-brown-leather-loafer-shoe-with-stitching-details-png-image_19248320.webp'),
-  ('Loafers','https://png.pngtree.com/png-vector/20260508/ourmid/pngtree-brown-leather-loafer-shoe-with-stitching-details-png-image_19248320.webp'),
-  ('Heels','https://png.pngtree.com/png-vector/20260508/ourmid/pngtree-brown-leather-loafer-shoe-with-stitching-details-png-image_19248320.webp'),
-  ('Flats','https://png.pngtree.com/png-vector/20260508/ourmid/pngtree-brown-leather-loafer-shoe-with-stitching-details-png-image_19248320.webp'),
-  ('Athletic','https://png.pngtree.com/png-vector/20260508/ourmid/pngtree-brown-leather-loafer-shoe-with-stitching-details-png-image_19248320.webp'),
-  ('Formal','https://png.pngtree.com/png-vector/20260508/ourmid/pngtree-brown-leather-loafer-shoe-with-stitching-details-png-image_19248320.webp'),
-  ('Slippers','https://png.pngtree.com/png-vector/20260508/ourmid/pngtree-brown-leather-loafer-shoe-with-stitching-details-png-image_19248320.webp'),
-  ('Outdoor','https://png.pngtree.com/png-vector/20260508/ourmid/pngtree-brown-leather-loafer-shoe-with-stitching-details-png-image_19248320.webp');
+  ('Uncategorized'),
+  ('Sneakers'),
+  ('Boots'),
+  ('Sandals'),
+  ('Loafers'),
+  ('Heels'),
+  ('Flats'),
+  ('Athletic'),
+  ('Formal'),
+  ('Slippers'),
+  ('Outdoor');
 
 
 -- Creates and populates products table
@@ -57,7 +56,7 @@ CREATE TABLE IF NOT EXISTS products (
   product_id    INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
   product_name          VARCHAR(255),
   product_description   VARCHAR(255) DEFAULT 'No description was provided',
-  price         NUMERIC(5, 2),
+  price         NUMERIC(100, 2),
   quantity      INTEGER,
   category_id   INTEGER DEFAULT 1,
   supplier_id   INTEGER DEFAULT 1,
@@ -70,21 +69,21 @@ CREATE TABLE IF NOT EXISTS products (
 
 INSERT INTO products (product_name, product_description, price, quantity, category_id, supplier_id, sku, image_link)
 VALUES
-  ('Air Runner Pro',       'Lightweight running shoe with air cushioning',     89.99,  120, 8,  4,  'ARR-PRO-001',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Urban Glide Sneaker',  'Casual everyday sneaker with memory foam insole',  64.99,  200, 2,  9,  'URB-GLD-002',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Trail Blazer Boot',    'Waterproof hiking boot with rugged outsole',       119.99, 85,  11, 2,  'TRL-BLZ-003',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Classic Loafer',       'Smooth leather loafer for office and casual wear', 74.99,  60,  5,  6,  'CLS-LOF-004',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Strappy Sandal',       'Open-toe sandal with adjustable ankle strap',      39.99,  150, 4,  10, 'STP-SND-005',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Executive Oxford',     'Premium leather oxford for formal occasions',       134.99, 45,  9,  3,  'EXC-OXF-006',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Cozy Slipper',         'Plush indoor slipper with non-slip sole',          24.99,  300, 10, 7,  'COZ-SLP-007',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Sport Flex',           'High-performance athletic shoe for training',       99.99,  175, 8,  5,  'SPT-FLX-008',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Boho Flat',            'Lightweight woven flat with cushioned footbed',     44.99,  130, 7,  11, 'BOH-FLT-009',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Summit High Boot',     'Insulated winter boot for extreme cold weather',   154.99, 55,  3,  8,  'SMT-HGB-010',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Retro Court',          'Vintage-style court sneaker with rubber sole',      79.99,  95,  2,  1,  'RTC-CRT-011',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Kitten Heel',          'Elegant low heel perfect for all-day wear',         84.99,  70,  6,  4,  'KTN-HEL-012',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Beach Walker Sandal',  'Durable flip-flop with contoured arch support',    19.99,  400, 4,  7,  'BCH-WLK-013',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Moccasin Loafer',      'Soft suede moccasin with hand-stitched detailing', 69.99,  80,  5,  10, 'MOC-LOF-014',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png'),
-  ('Outdoor Trekker',      'All-terrain shoe with breathable mesh upper',       109.99, 65,  11, 6,  'OUT-TRK-015',  'https://png.pngtree.com/png-vector/20230501/ourmid/pngtree-sneakers-running-shoes-bright-colors-png-image_7078169.png');
+  ('Nike Air Force 1 Low',         'Classic white leather low-top sneaker with Air cushioning and pivot circle rubber outsole.',                        109.99,  120, 2,  2,  'SNK-001', 'https://images.unsplash.com/photo-1542291026-7eec264c27ff'),
+  ('Adidas Stan Smith',            'Iconic minimalist tennis sneaker in white with green heel tab and perforated 3-Stripes.',                            89.99,   95,  2,  3,  'SNK-002', 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a'),
+  ('Timberland 6-Inch Premium',    'Waterproof nubuck leather boot with seam-sealed construction and lug outsole for rugged terrain.',                  198.00,  60,  3,  4,  'BOT-001', 'https://images.unsplash.com/photo-1520639888713-7851133b1ed0'),
+  ('Dr. Martens 1460',             'Iconic 8-eye smooth leather boot with grooved sides, yellow stitching, and air-cushioned sole.',                    179.99,  45,  3,  5,  'BOT-002', 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76'),
+  ('Birkenstock Arizona',          'Two-strap leather sandal with contoured cork-latex footbed and EVA outsole for all-day comfort.',                   99.95,   80,  4,  6,  'SND-001', 'https://images.unsplash.com/photo-1603487742131-4160ec999306'),
+  ('Teva Original Universal',      'Adjustable sport sandal with quick-dry webbing straps and shock-absorbing midsole, ideal for outdoor use.',         50.00,   110, 4,  7,  'SND-002', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb9hmfTsfxHcvgRZajiyBgM2xMSFyWuSwcXQ&s'),
+  ('Gucci Horsebit Loafer',        'Luxury slip-on leather loafer featuring the iconic gold-tone horsebit hardware and leather sole.',                  890.00,  20,  5,  8,  'LFR-001', 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4'),
+  ('Cole Haan Pinch Penny',        'Classic penny loafer in burnished leather with lightweight Grand.OS technology and flexible outsole.',              130.00,  55,  5,  9,  'LFR-002', 'https://images.unsplash.com/photo-1533867617858-e7b97e060509'),
+  ('Christian Louboutin Pigalle',  'Iconic pointed-toe stiletto heel in black patent leather with signature red lacquered sole.',                      795.00,  15,  6,  10, 'HEL-001', 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2'),
+  ('Steve Madden Vala',            'Strappy block heel sandal in nude faux leather, featuring an adjustable ankle strap and cushioned footbed.',        79.95,   70,  6,  11, 'HEL-002', 'https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f'),
+  ('Rothy''s The Flat',            'Machine-washable pointed-toe flat knit from recycled plastic bottles, with a flexible rubber outsole.',             145.00,  90,  7,  2,  'FLT-001', 'https://m.media-amazon.com/images/I/71Je6Dp58tL._AC_UY900_.jpg'),
+  ('New Balance Fresh Foam 1080',  'Premium everyday running shoe with Fresh Foam X midsole for ultra-cushioned, smooth ride performance.',             164.99,  85,  8,  3,  'ATH-001', 'https://images.unsplash.com/photo-1539185441755-769473a23570'),
+  ('Brooks Ghost 16',              'Versatile neutral daily trainer with DNA Loft v2 cushioning and segmented crash pad for smooth transitions.',        139.95,  75,  8,  4,  'ATH-002', 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa'),
+  ('Oxford Brogue Dress Shoe',     'Full-grain leather wingtip oxford with intricate brogue detailing, leather lining, and rubber-tipped leather sole.',219.00,  35,  9,  5,  'FRM-001', 'https://www.theroyalepeacock.com/cdn/shop/files/TheRoyalePeacockBlackLeatherWingtipBrogueOxfordShoesforMen-2.jpg?v=1748098928'),
+  ('UGG Scuffette II',             'Soft sheepskin slide slipper with suede upper, foam-padded insole, and flexible rubber outsole for indoor comfort.', 89.95,   100, 10, 6,  'SLP-001', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLRvKJRTXwHS4JoSty4QJlx45q4NZKd6q4-g&s');
   `;
 
 async function main() {

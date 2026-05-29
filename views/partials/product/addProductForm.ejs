@@ -1,35 +1,111 @@
-<dialog class="modal">
-  <button class="modalClose">Close</button>
-  <div class="formDiv">
-    <form action="POST">
-      <div class="formInput">
-        <label for="Name">Name</label>
-        <input type="text" id="Name" />
-      </div>
-      <div class="formInput">
-        <label for="category">category</label>
-        <input type="text" id="category" />
-      </div>
-      <div class="formInput">
-        <label for="supplier">supplier</label>
-        <input type="text" id="supplier" />
-      </div>
-      <div class="formInput">
-        <label for="price">price</label>
-        <input type="text" id="price" />
-      </div>
-      <div class="formInput">
-        <label for="Quantity">Quantity</label>
-        <input type="text" id="Quantity" />
-      </div>
-      <div class="formInput">
-        <label for="imageLink">imageLink</label>
-        <input type="text" id="imageLink" />
-      </div>
-      <div class="formInput">
-        <label for="SKU">SKU</label>
-        <input type="text" id="SKU" />
-      </div>
-    </form>
-  </div>
-</dialog>
+<div class="formDiv">
+  <form action="/new_product" method="POST" class="modalForm" novalidate>
+    <small
+      >Fields marked
+      <span class="formRequiredMak" aria-hidden="true">*</span> are
+      required.</small
+    >
+    <div class="formInputContainer">
+      <label for="product_name"
+        >Product name<span class="formRequiredMak">*</span>:</label
+      >
+      <input name="product_name" type="text" id="product_name" 
+      value="<%= body.product_name || '' %>" required />
+
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "product_name") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+
+    </div>
+
+    <div class="formInputContainer">
+      <label for="product_description">Description:</label>
+      <textarea
+        name="product_description"
+        type="text"
+        id="product_description"
+        value="<%= body.product_description || '' %>" 
+      ></textarea>
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "product_description") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="price">Price<span class="formRequiredMak">*</span>:</label>
+      <input name="price" type="text" id="price" 
+       value="<%= body.price || '' %>" />
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "price") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="quantity">Quantity:</label>
+      <input name="quantity" type="number" id="quantity"
+      value="<%= body.quantity || '' %>" />
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "quantity") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="category_id">Category:</label>
+      <select name="category_id" id="categorySelect">
+        <% allData.categoryData.forEach(category => { %>
+        <option value="<%= category.category_id %>"  <%= body.category_id == category.category_id ? "selected": ''%>>
+          <%= category.category_name %>
+        </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="supplier_name">Supplier Name:</label>
+      <select name="supplier_id" id="supplierSelect">
+        <% allData.supplierData.forEach(supplier => { %>
+        <option value="<%= supplier.supplier_id %>" <%= body.supplier_id == supplier.supplier_id ? "selected": ''%>>
+          <%= supplier.supplier_name %>
+        </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="sku">SKU:</label>
+      <input name="sku" type="text" id="sku" 
+         value="<%= body.sku || '' %>"/>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="imageLink">Image Link:</label>
+      <input name="image_link" type="url" id="imageLink"
+        value="<%= body.image_link || '' %>"/>
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "image_link") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+
+    <button class="modalSubmit" type="submit">Sumbit</button>
+  </form>
+</div>

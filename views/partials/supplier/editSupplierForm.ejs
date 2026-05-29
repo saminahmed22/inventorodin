@@ -1,0 +1,83 @@
+<%const supplierObj = supplierData[0] %>
+
+<div class="formDiv">
+  <form
+    class="modalForm"
+    action="/edit_supplier/<%= supplierObj.supplier_id %>"
+    method="POST"
+  >
+    <small
+      >Fields marked
+      <span class="formRequiredMak" aria-hidden="true">*</span> are
+      required.</small
+    >
+    <div class="formInputContainer">
+      <label for="supplier_name"
+        >Supplier's Name<span class="formRequiredMak">*</span>:</label
+      >
+      <input
+        name="supplier_name"
+        type="text"
+        id="supplier_name"
+        value="<%= supplierObj.supplier_name %>"
+        required
+      />
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "supplier_name") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+    <div class="formInputContainer">
+      <label for="phone_number">Phone Number:</label>
+      <input
+        name="phone_number"
+        type="tel"
+        id="phone_number"
+        value="<%= supplierObj.phone_number %>"
+      />
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "phone_number") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+    <div class="formInputContainer">
+      <label for="email">Email:</label>
+      <input
+        name="email"
+        type="email"
+        id="email"
+        value="<%= supplierObj.email %>"
+      />
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "email") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+    <div class="formInputContainer">
+      <label for="address">Address:</label>
+      <input
+        name="address"
+        type="text"
+        id="address"
+        value="<%= supplierObj.address %>"
+      />
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "address") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+    <button class="modalSubmit" type="submit">Submit</button>
+  </form>
+</div>

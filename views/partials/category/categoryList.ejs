@@ -1,14 +1,17 @@
 <div class="categoryList">
-  <button class="categoryCard" data-category-id="all">
-    <img src="/icons/add.svg" alt="" />
-    All ( <%= allData.categoryData.reduce((total, item) => total +
-    Number(item.count), 0) %> )
-  </button>
-  <% allData.categoryData.forEach(category => { %>
+  <div class="categoryCardContainer">
+    <button
+      class="addCategoryBtn categoryBtn categoryBtnNew"
+      data-category-id="new"
+    >
+      <img src="/icons/add.svg" alt="" />
+      new category
+    </button>
+  </div>
+
+  <%- include('./categoryCard', {category: {category_id: "All", category_name:
+  "All", count: allData.categoryData.reduce((total, item) => total +
+  Number(item.count), 0) }}) %> <% allData.categoryData.forEach(category => { %>
   <%- include('./categoryCard', {category}) %>
   <% }) %>
-  <button class="categoryCard" data-category-id="new">
-    <img src="/icons/add.svg" alt="" />
-    new category
-  </button>
 </div>

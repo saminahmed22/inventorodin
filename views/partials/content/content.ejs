@@ -1,35 +1,62 @@
 <div class="content">
-  <% if (contentType === "productsList") { %> <%-
-  include('../category/categoryList') %> <% } %>
-
-  <aside class="contentPageActions">
-    <% if (contentType === "productsList" || (contentType === "search" &&
-    allData.productsData.length > 0)) { %>
-    <div class="sortContainer">
-      <select name="sortBy" id="sortBy">
-        <option value="price" selected>Price</option>
-        <option value="quantity">Quantity</option>
-      </select>
-    </div>
-    <% } %>
-    <% if (contentType != "search") { %>
-    <button class="createBtn">
-      <img src="/icons/add.svg" alt="" />
-      Add a new
-      <% if (contentType === "productsList") { %>
-      Product
-      <% } else if(contentType === "suppliersList"){%>
-      Supplier
-      <% } %>
-    </button>
-    <% } %>
-  </aside>
-  <%- include('../product/addProductForm')  %>
   <% if (contentType === "productsList") { %>
-  <div class="contentList"><%- include('../product/productList') %></div>
+
+  <div class="contentContainer">
+    <%- include('../category/categoryList') %>
+    <div class="contentList">
+      <aside class="contentPageActions">
+        <% if (contentType === "productsList" || contentType ===
+        "suppliersList") { %>
+        <button class="<%= `createBtn createBtn${contentType}` %>">
+          <img src="/icons/add.svg" alt="" />
+          Add a new
+          <% if (contentType === "productsList") { %>
+          Product
+          <% } else if(contentType === "suppliersList"){%>
+          Supplier
+          <% } %>
+        </button>
+        <% } %>
+      </aside>
+
+      <%-
+    include('../product/productList') %>
+    </div>
+  </div>
+  <% } else if (contentType === "productPage") { %>
+  <div class="contentList"><%- include('../product/productPage') %></div>
   <% } else if(contentType === "suppliersList"){%>
-  <div class="contentList"><%- include('../supplier/supplierList') %></div>
+
+  <div class="supplierList">
+    <aside class="contentPageActions">
+      <% if (contentType === "productsList" || contentType === "suppliersList")
+      { %>
+      <button class="<%= `createBtn createBtn${contentType}` %>">
+        <img src="/icons/add.svg" alt="" />
+        Add a new
+        <% if (contentType === "productsList") { %>
+        Product
+        <% } else if(contentType === "suppliersList"){%>
+        Supplier
+        <% } %>
+      </button>
+      <% } %>
+    </aside>
+    <%- include('../supplier/supplierList') %>
+  </div>
   <% } else if(contentType === "search"){%>
   <div class="contentList"><%- include('../search/searchResult') %></div>
+  <% } else if (contentType === "newProduct") { %>
+  <div class="contentList"><%- include('../product/addProductForm') %></div>
+  <% } else if (contentType === "editProduct") { %>
+  <div class="contentList"><%- include('../product/editProductForm') %></div>
+  <% } else if (contentType === "newSupplier") { %>
+  <div class="contentList"><%- include('../supplier/addSupplierForm') %></div>
+  <%} else if(contentType=== "editSupplier"){%>
+  <div class="contentList"><%- include('../supplier/editSupplierForm') %></div>
+  <% } else if (contentType === "newCategory") { %>
+  <div class="contentList"><%- include('../category/addCategoryForm') %></div>
+  <% } else if(contentType === "editCategory"){ %>
+  <div class="contentList"><%- include('../category/editCategoryForm') %></div>
   <% } %>
 </div>

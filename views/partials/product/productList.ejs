@@ -1,5 +1,9 @@
 <div class="productList">
+  <% if (allData.productsData.length < 1) { %>
+  <p class="noProductsClass">No prodcuts available</p>
+  <% } else{%>
   <% allData.productsData.forEach(product => { %>
   <%- include('./productCard', {product}) %>
   <% }) %>
+  <% } %>
 </div>

@@ -1,0 +1,100 @@
+<div class="formDiv">
+  <form action="/edit_product/<%= allData.productData.product_id %>" method="POST" class="modalForm" novalidate>
+    <small
+      >Fields marked
+      <span class="formRequiredMak" aria-hidden="true">*</span> are
+      required.</small
+    >
+    <div class="formInputContainer">
+      <label for="product_name"
+        >Product name<span class="formRequiredMak">*</span>:</label
+      >
+      <input name="product_name" type="text" id="product_name" required value="<%= allData.productData.product_name %>" />
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "product_name") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="product_description">Description:</label>
+      <textarea
+        name="product_description"
+        type="text"
+        id="product_description"
+      ><%= allData.productData.product_description %></textarea>
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "product_description") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="price">Price<span class="formRequiredMak">*</span>:</label>
+      <input name="price" type="number" id="price" value="<%= allData.productData.price %>" />
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "price") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="quantity">Quantity:</label>
+      <input name="quantity" type="number" id="quantity" value="<%= allData.productData.quantity %>" />
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "quantity") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="category_id">Category:</label>
+      <select name="category_id" id="categorySelect">
+        <% allData.categoryData.forEach(category => { %>
+        <option value="<%= category.category_id %>" <%= category.category_id === allData.productData.category_id ? 'selected' : '' %>>
+          <%= category.category_name %>
+        </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="supplier_name">Supplier Name:</label>
+      <select name="supplier_id" id="supplierSelect">
+        <% allData.supplierData.forEach(supplier => { %>
+        <option value="<%= supplier.supplier_id %>" <%= supplier.supplier_id === allData.productData.supplier_id ? 'selected' : '' %>>
+          <%= supplier.supplier_name %>
+        </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="formInputContainer">
+      <label for="sku">SKU:</label>
+      <input name="sku" type="text" id="sku" value="<%= allData.productData.sku %>" />
+    </div>
+
+    <div class="formInputContainer">
+      <label for="imageLink">Image Link:</label>
+      <input name="image_Link" type="url" id="imageLink" value="<%= allData.productData.image_link %>" />
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "image_link") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    
+    </div>
+
+    <button class="modalSubmit" type="submit">Sumbit</button>
+  </form>
+</div>

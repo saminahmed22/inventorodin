@@ -1,0 +1,78 @@
+<div class="formDiv">
+  <form action="/new_supplier" method="POST" class="modalForm">
+    <small
+      >Fields marked
+      <span class="formRequiredMak" aria-hidden="true">*</span> are
+      required.</small
+    >
+    <div class="formInputContainer">
+      <label for="supplier_name"
+        >Supplier's Name<span class="formRequiredMak">*</span>:</label
+      >
+
+      <input
+        name="supplier_name"
+        type="text"
+        id="supplier_name"
+        value="<%= body.supplier_name || '' %>"
+      />
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "supplier_name") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+    <div class="formInputContainer">
+      <label for="phone_number">Phone Number:</label>
+      <input
+        name="phone_number"
+        type="tel"
+        id="phone_number"
+        value="<%= body.phone_number || '' %>"
+      />
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "phone_number") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+    <div class="formInputContainer">
+      <label for="email">Email:</label>
+      <input
+        name="email"
+        type="email"
+        id="email"
+        value="<%= body.email || '' %>"
+      />
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "email") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+    <div class="formInputContainer">
+      <label for="address">Address:</label>
+      <input
+        name="address"
+        type="text"
+        id="address"
+        value="<%= body.address || '' %>"
+      />
+
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <% if (error.path === "address") { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% } %>
+      <% }) %>
+      <% } %>
+    </div>
+
+    <button class="modalSubmit" type="submit">Submit</button>
+  </form>
+</div>

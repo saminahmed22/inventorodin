@@ -1,0 +1,21 @@
+<div class="formDiv">
+  <form action="/new_category" method="POST" class="modalForm">
+    <small
+      >Fields marked
+      <span class="formRequiredMak" aria-hidden="true">*</span> are
+      required.</small
+    >
+    <div class="formInputContainer">
+      <label for="category_name"
+        >Category Name<span class="formRequiredMak">*</span>:</label
+      >
+      <input name="category_name" type="text" id="category_name" />
+      <% if (errors && errors.length > 0) { %> <% errors.forEach(error => { %>
+      <p class="errorMessage"><%= error.msg %></p>
+      <% }) %>
+      <% } %>
+    </div>
+
+    <button class="modalSubmit" type="submit">Submit</button>
+  </form>
+</div>
